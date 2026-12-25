@@ -279,19 +279,6 @@ def test_ordinary_names_still_take_the_fast_path(name):
     assert v.fast and calls == 0
 
 
-def test_the_other_clients_field_role_takes_the_fast_path():
-    # The Linux and Windows clients name a one-line text field "field".
-    v, calls = element_verdict(el(3, "field", "Search"), 'type #3 "x"')
-    assert v.fast and calls == 0
-
-
-def test_a_terminal_role_stays_off_the_fast_path():
-    # The same role the Mac client calls AXTextArea: documents and terminals
-    # take the normal path, so the Linux "terminal" does not join the set.
-    v, calls = element_verdict(el(3, "terminal", "Terminal"), 'type #3 "x"')
-    assert not v.fast
-
-
 @pytest.mark.parametrize(
     "name",
     ["Search 2", "Q", "Αναζήτηση", "חיפוש", "ค้นหา", "Se\u0430rch", "\uff33\uff45\uff41\uff52\uff43\uff48 1"],

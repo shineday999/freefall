@@ -96,6 +96,7 @@ def test_grammar_matches(text, kind, extra):
         "type a reply to Anna",
         "type thanks, see you then",
         'type #8 "hello"',  # an element id, not text to type
+        'type #8"hello"',  # the same id, with no space before the quotes
         "type #8 hello",
         "press the blue button",
         "scroll down and click buy",
