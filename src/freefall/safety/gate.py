@@ -1730,7 +1730,13 @@ TEXT_VERBS = {"type", "el_type"}
 # fake a text role. AXTextArea is left out (documents, terminals, code
 # editors), and so is AXComboBox (a select-style combo box picks an option,
 # such as Delete, from one typed letter).
-FAST_INPUT_ROLES = {"AXTextField", "AXSearchField"}
+# "field" is the same field on the other clients: AT-SPI's "text", "entry" and
+# "editbar" all come through as "field" (clients/linux/src/atspi.rs), a
+# single-line and a multi-line one alike. A multi-line one keeps a line break
+# only when the screen names credentials or a payment (_leaves_field), and the
+# client refuses the line with `ax_focus_failed` when AX focus fails instead of
+# clicking or typing at the element's centre, so the brain checks it again.
+FAST_INPUT_ROLES = {"AXTextField", "AXSearchField", "field"}
 FAST_VERBS = {"el_press", "el_type"}
 # A fast line goes to the client with `ax_only`: if the field refuses AX
 # focus, the client refuses the line with this error instead of clicking or

@@ -294,6 +294,18 @@ def test_a_secure_subrole_is_never_fast():
     assert not SafetyGate(None, platform="macos").fast_field(field)
 
 
+def test_the_other_clients_field_role_takes_the_fast_path():
+    # AT-SPI's "text", "entry" and "editbar" all arrive as "field"
+    # (clients/linux/src/atspi.rs): the same named field under another name.
+    field = el(3, "field", "Search")
+    for line in ("press #3", 'type #3 "x"'):
+        p = parse_line(line, elements=parse_table(payload(field)))
+        v = asyncio.run(SafetyGate(FakeDecider({"risk": 0}), platform="linux").assess(p, None, "Task: x"))
+        assert v.action == "allow" and v.fast and v.backend == "fast path", (line, v)
+    # A password row arrives as its own role, never as this one.
+    assert not SafetyGate(None, platform="linux").fast_field(el(3, "password", "Notes"))
+
+
 @pytest.mark.parametrize(
     "text",
     ["one\ntwo", "one\rtwo", "a\u2028b", "a\x0bb", "Jev\tx", "Jev\x1b", "Jev\x19 x", "a\u200bb", "a\u202eb"],
