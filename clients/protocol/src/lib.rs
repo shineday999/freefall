@@ -289,6 +289,11 @@ pub struct AxElement {
     pub id: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub value: Option<String>,
+    /// The field takes multiple lines (a text view, a web textarea): the
+    /// brain keeps it off the single-line fast path. Omitted when the client
+    /// cannot tell (UIA reports no multi-line property on an Edit).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub multiline: Option<bool>,
     /// `Some(false)` for a disabled element; omitted when enabled.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub enabled: Option<bool>,
